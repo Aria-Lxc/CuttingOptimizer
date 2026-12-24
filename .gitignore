@@ -1,0 +1,10 @@
+bin/
+obj/
+.local/
+artifacts/
+.vs/
+*.user
+*.log
+*.zip
+*.docx
+history*.json

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>cutting_optimizer.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="cutting_optimizer.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="CuttingOptimizer.Desktop.Tests" />
+    <ProjectReference Include="../CuttingOptimizer.Core/CuttingOptimizer.Core.csproj" />
+  </ItemGroup>
+</Project>

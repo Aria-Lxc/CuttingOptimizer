@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CuttingOptimizer.Core/CuttingOptimizer.Core.csproj" />
+    <PackageReference Include="Google.OrTools" Version="[9.15.6755]" />
+    <PackageReference Include="Google.Protobuf" Version="[3.33.1]" />
+    <None Include="../../.local/engine/packingsolver_onedimensional.exe"
+          Link="engine/packingsolver_onedimensional.exe" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

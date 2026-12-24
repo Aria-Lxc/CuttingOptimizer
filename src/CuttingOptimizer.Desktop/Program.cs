@@ -29,7 +29,7 @@ internal static class Program
             };
             var window = new Window
             {
-                Title = "型材下料优化 · 阶段 0 依赖检查",
+                Title = "型材下料优化 · 运行环境检查",
                 Width = 560, Height = 300, Content = status,
                 WindowStartupLocation = WindowStartupLocation.CenterScreen
             };
@@ -39,7 +39,7 @@ internal static class Program
             try
             {
                 var result = await CheckWorker(closing.Token);
-                message = "阶段 0 依赖检查通过\nWPF x64 本地运行库加载通过\n" + result
+                message = "运行环境检查通过\nWPF x64 共享 .NET 10 运行时加载通过\n" + result
                     + "\n仅供环境验证，正常启动可打开下料工作台。";
                 code = 0;
             }
@@ -68,9 +68,9 @@ internal static class Program
     {
         var root = AppContext.BaseDirectory;
         foreach (var lib in new[] { typeof(Application).Assembly, typeof(object).Assembly })
-            if (!string.Equals(Path.GetDirectoryName(lib.Location), Path.TrimEndingDirectorySeparator(root),
+            if (Environment.Version.Major != 10 || !Environment.Is64BitProcess || string.Equals(Path.GetDirectoryName(lib.Location), Path.TrimEndingDirectorySeparator(root),
                 StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("桌面端未使用自带运行库");
+                throw new InvalidOperationException("请安装 .NET 10 Desktop Runtime x64 并使用共享运行时");
         string folder = Path.Combine(root, "worker");
         string exe = Path.Combine(folder, "CuttingOptimizer.Worker.exe");
         if (!File.Exists(exe)) throw new FileNotFoundException("计算进程缺失");

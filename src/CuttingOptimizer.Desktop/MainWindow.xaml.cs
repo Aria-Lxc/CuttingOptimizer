@@ -34,7 +34,7 @@ public partial class MainWindow : Window
     private static Brush Paint(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
     private static string Mm(long x) => x % 10 == 0 ? (x / 10).ToString() : FormatLength10(x);
 
-    public MainWindow() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CuttingOptimizer", "theme.txt")) { }
+    public MainWindow() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CuttingOptimizer-GitHub", "theme.txt")) { }
 
     internal MainWindow(string preference)
     {

@@ -1,10 +1,15 @@
-型材下料优化 1.6.5    Windows x64 本机正式版
+型材下料优化 1.6.6    Windows x64 · GitHub 版
 
-点击右上角「主题」，在小窗中直接选择晴空蓝（默认）、薄荷绿、淡紫或樱花粉。选择自动保存到 %LOCALAPPDATA%\CuttingOptimizer\theme.txt，不影响订单和 Word 内容。
+点击右上角「主题」，在小窗中直接选择晴空蓝（默认）、薄荷绿、淡紫或樱花粉。选择自动保存到 %LOCALAPPDATA%\CuttingOptimizer-GitHub\theme.txt，不影响订单和 Word 内容。
 
 将发布压缩包完整解压到一个独立文件夹，再运行 CuttingOptimizer.Desktop.exe。
-保留 worker 子文件夹、依赖、图标和说明，不能只拷贝 EXE。桌面入口为「下料计算」。
-需要 Windows 支持的 Microsoft Visual C++ v14 x64 运行库。本程序不会擅自安装或修改系统。
+保留 worker 子文件夹、依赖、图标和说明，不能只拷贝 EXE。在独立文件夹运行，不覆盖旧版或自动创建快捷方式。
+需要 .NET 10 Desktop Runtime（Windows x64，含 .NET Runtime）和 Visual C++ v14 x64。
+微软官方下载
+https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+https://aka.ms/vc14/vc_redist.x64.exe
+如提示缺少 WindowsDesktop.App，请安装桌面运行时。如缺少 MSVCP140 或 VCRUNTIME140，请检查 VC++ x64。
+求解器使用本机计算，日常运行可离线。第三方源码取得方式见 THIRD_PARTY.md。
 
 1. 一次只计算一种材料，单位 mm，最小 0.1 mm，母料长度用逗号区分、各规格不限根。输入表
    中的同长成品合并，已提交的有效成品实时统计总件数和净长，不包含锯缝。
@@ -19,8 +24,8 @@
 5. 日常优先使用精确档；快速档预算短；极限档默认可多试，30 分钟无有效新解可自动停止（高级
    设置可调），模型规模达到预算也可结束。页面显示搜索记录。在 Word 导出前确认选的是想用
    的切法或余料角色，并核对材料名、输入、实际锯缝、母料规格及首件。
-6. 本地保留最近五次，使用 %LOCALAPPDATA%\CuttingOptimizer\history-v6.json。
-   首次回读旧 v5/v4/v3/v2 或最旧记录，但不覆盖旧文件，可回看/恢复/单独导出或多条合并 Word。
+6. 本地保留最近五次，使用 %LOCALAPPDATA%\CuttingOptimizer-GitHub\history-v6.json。
+   GitHub 版不会自动导入原版的历史或主题。可回看、恢复、单独导出或多条合并 Word。
    旧记录原有类别和当时下料数据保留。合并按每条历史已选的方案与设定顺序输出。
 7. Word 可直接生成，不要求安装 Office；实际分页由 Word/纸张/字体/打印机驱动决定。
    本版不含生产排程或打印机自动操作；正式切料前按车间工艺核对。
@@ -29,3 +34,4 @@
 回退前先关闭程序，将备份的旧版 ZIP 解压到独立目录。旧版不读取新版历史。
 
 切法最少以独立证明状态为准。历史校验异常时，保存前会在同目录保留 .bad 原件备份。请按订单数据妥善保管。
+

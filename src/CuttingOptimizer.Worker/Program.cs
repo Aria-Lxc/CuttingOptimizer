@@ -20,7 +20,7 @@ internal static class Program
         {
             if (args is not ["--check" or "--solve" or "--packing-only"]) return 2;
             Require(RuntimeInformation.ProcessArchitecture == Architecture.X64, "x64");
-            Require(InBundle(typeof(object).Assembly.Location), "Worker 未加载自带运行库");
+            Require(Environment.Version.Major == 10 && !InBundle(typeof(object).Assembly.Location), "Worker 需要共享的 .NET 10 x64 运行时");
             foreach (string dll in new[] { "MSVCP140.dll", "VCRUNTIME140.dll", "VCRUNTIME140_1.dll" })
                 Require(File.Exists(Path.Combine(Environment.SystemDirectory, dll)),
                     $"缺少 {dll}，请检查 Microsoft Visual C++ v14 x64 运行库");

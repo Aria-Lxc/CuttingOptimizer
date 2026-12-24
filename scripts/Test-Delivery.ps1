@@ -1,6 +1,6 @@
 # Compatible with Windows PowerShell 5.1 x64. Run from an extracted, hash-verified ZIP.
 [CmdletBinding()]
-param([switch]$CleanMachine)
+param([switch]$CleanMachine,[switch]$DiagnosticsOnly)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $dir = $PSScriptRoot
@@ -15,10 +15,6 @@ if ($CleanMachine) {
     if ([int]$build -lt 22000 -or $dir -notmatch '[\u4e00-\u9fff]' -or $dir -notmatch ' ') { throw 'Use Windows 11 and a Chinese path containing a space.' }
     if ([Security.Principal.WindowsIdentity]::GetCurrent().Groups.Value -contains 'S-1-5-32-544') { throw 'Use a standard user.' }
     if (Get-NetAdapter | Where-Object Status -eq 'Up') { throw 'Disconnect network adapters first.' }
-    if ((Get-Command dotnet.exe -ErrorAction SilentlyContinue) -or
-        (Test-Path "$env:ProgramFiles\dotnet\sdk") -or
-        (Test-Path "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App") -or
-        (Test-Path "$env:USERPROFILE\.dotnet\dotnet.exe")) { throw 'Use a fresh image without an SDK or desktop runtime.' }
 }
 $manifest = Get-Content -LiteralPath "$dir\files.sha256" -Encoding UTF8
 $seen = @{}
@@ -38,7 +34,7 @@ function Start-BundleProcess([string]$Arguments) {
     $info.UseShellExecute = $false
     $info.Arguments = $Arguments
     $info.EnvironmentVariables['PATH'] = "$env:SystemRoot\System32;$env:SystemRoot"
-    foreach ($name in 'DOTNET_ROOT','DOTNET_ROOT_X64','NUGET_PACKAGES','DOTNET_CLI_HOME') {
+    foreach ($name in 'NUGET_PACKAGES','DOTNET_CLI_HOME') {
         $info.EnvironmentVariables[$name] = "$report.unused"
     }
     [Diagnostics.Process]::Start($info)
@@ -47,8 +43,9 @@ $p = Start-BundleProcess ('--check "' + $report + '"')
 try {
     if (!$p.WaitForExit(110000)) { $p.Kill(); throw 'Diagnostics timeout' }
     "Diagnostics exit $($p.ExitCode) | report $report"
-    if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath $report)) { throw 'Diagnostics failed. Check VC++ v14 x64 and report.' }
+    if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath $report)) { throw 'Diagnostics failed. Check .NET Desktop Runtime 10 x64, VC++ v14 x64 and report.' }
 } finally { $p.Dispose() }
+if ($DiagnosticsOnly) { Get-Content -LiteralPath $report -Encoding UTF8; return }
 $p = Start-BundleProcess ''
 try {
     for ($i=0; $i -lt 150; $i++) {
@@ -64,3 +61,5 @@ try {
 if (Get-Process -Name 'CuttingOptimizer.Worker','packingsolver_onedimensional' -ErrorAction SilentlyContinue |
     Where-Object { $_.Path -like "$dir\worker\*" }) { throw 'Worker still running' }
 'PASS diagnostics and normal window exit'
+
+

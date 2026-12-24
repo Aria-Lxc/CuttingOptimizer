@@ -157,7 +157,7 @@ internal sealed class HistoryStore(string path, string? legacyPath = null, strin
     private static readonly JsonSerializerOptions Json = SolveSession.Protocol;
     internal static HistoryStore Local()
     {
-        string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CuttingOptimizer");
+        string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CuttingOptimizer-GitHub");
         return new(Path.Combine(dir, "history-v6.json"), Path.Combine(dir, "history-v5.json"), Path.Combine(dir, "history-v4.json"),
             Path.Combine(dir, "history-v3.json"), Path.Combine(dir, "history-v2.json"), Path.Combine(dir, "history.json"));
     }

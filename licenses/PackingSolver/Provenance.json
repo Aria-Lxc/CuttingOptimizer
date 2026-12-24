@@ -1,0 +1,49 @@
+{
+  "upstream": "https://github.com/fontanf/packingsolver",
+  "source_commit": "3c242455cccd26b905907044b460d2304ca80718",
+  "upstream_build": "https://github.com/fontanf/packingsolver/actions/runs/49192463087",
+  "workflow": "https://github.com/fontanf/packingsolver/blob/3c242455cccd26b905907044b460d2304ca80718/.github/workflows/release.yml",
+  "artifact_index": "https://api.github.com/repos/fontanf/packingsolver/actions/runs/49192463087/artifacts",
+  "artifact_id": 16709840959,
+  "github_artifact_sha256": "E3B412089EAEEBEF3DAC6027B751E43B213962AFBA3AD1E3B25EC7587ECF2BCF",
+  "rolling_asset": "packingsolver-windows-x64.zip",
+  "asset_sha256": "D9FCF8FA5AB3FEC0D4FA0FB9D53C24F8FE966EA33CB00D3895B53C599D7F5D41",
+  "file": "packingsolver-windows-x64/packingsolver_onedimensional.exe",
+  "sha256": "1D8CF073C4492B0C1265F0837D29FD11F7B42F3240C9EE7747D83ABF89F7FD9E",
+  "coin_build_definition": "https://raw.githubusercontent.com/fontanf/mathoptsolverscmake/70f93928c176a87f715744965c9d61843d3e9fcc/extern/CMakeLists.txt",
+  "coin_windows_inputs_and_sources": [
+    {
+      "component": "Clp",
+      "version": "1.17.8",
+      "source": "Clp-1.17.8.zip",
+      "source_sha256": "8D5528B9B867EC4C1BAF3723348960B45BA72A5702C4966C99EA789FF6ED0F45",
+      "source_url": "https://codeload.github.com/coin-or/Clp/zip/refs/tags/releases/1.17.8",
+      "commit": "f4c8430228bddfbe80dd74c7f32898e9dda88b05",
+      "windows_build_input": "https://github.com/coin-or/Clp/releases/download/releases%2F1.17.8/Clp-releases.1.17.8-w64-msvc16-md.zip",
+      "windows_build_input_sha256": "E37C834AEA5C31DFD8620B7D2432CB31FC16ECB0C6FFB398E8F07C9C82DD5028"
+    },
+    {
+      "component": "CoinUtils",
+      "version": "2.11.9",
+      "source": "CoinUtils-2.11.9.zip",
+      "source_sha256": "8EEE02018379A4CFED07AC8921F8FF7A2D2D16C6BF42098049BA1E4222952F3B",
+      "source_url": "https://codeload.github.com/coin-or/CoinUtils/zip/refs/tags/releases/2.11.9",
+      "commit": "385a130267220d298f84d76ee0f6bbf20c562f97",
+      "windows_build_input": "https://github.com/coin-or/CoinUtils/releases/download/releases%2F2.11.9/CoinUtils-releases.2.11.9-w64-msvc16-md.zip",
+      "windows_build_input_sha256": "2BC64F0AFD80113571697E949B2663E9047272DECF90D5F62E452C2628D33CA6"
+    },
+    {
+      "component": "Osi",
+      "version": "0.108.8",
+      "source": "Osi-0.108.8.zip",
+      "source_sha256": "08DDAF38EB311EC3F01662E400059CDED9127D94A0F95BF0BCEFC98921C56BAF",
+      "source_url": "https://codeload.github.com/coin-or/Osi/zip/refs/tags/releases/0.108.8",
+      "commit": "24af86fb1d71d33abbf014e193da0001ea08fa08",
+      "windows_build_input": "https://github.com/coin-or/Osi/releases/download/releases%2F0.108.8/Osi-releases.0.108.8-w64-msvc16-md.zip",
+      "windows_build_input_sha256": "A61FC462CB598139D205CD2323522581A01900575D0D6BCCF660B6C7E1B0B71C"
+    }
+  ],
+  "nlohmann_json_3_11_3_definition": "https://raw.githubusercontent.com/fontanf/optimizationtools/f42032fe571b9291c0858efed43d205961643366/extern/CMakeLists.txt",
+  "highs_source": "https://codeload.github.com/ERGO-Code/HiGHS/zip/refs/tags/v1.13.1",
+  "highs_version": "1.13.1"
+}

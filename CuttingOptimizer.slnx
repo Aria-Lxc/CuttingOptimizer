@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CuttingOptimizer.Core/CuttingOptimizer.Core.csproj" />
+    <Project Path="src/CuttingOptimizer.Desktop/CuttingOptimizer.Desktop.csproj" />
+    <Project Path="src/CuttingOptimizer.Worker/CuttingOptimizer.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CuttingOptimizer.Desktop.Tests/CuttingOptimizer.Desktop.Tests.csproj" />
+    <Project Path="tests/CuttingOptimizer.Core.Tests/CuttingOptimizer.Core.Tests.csproj" />
+  </Folder>
+</Solution>

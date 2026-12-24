@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.6.5</Version>
+    <!-- 源码 ZIP 与 Git 工作区使用一致的产品版本，避免把尚未提交的构建标成上一次提交。 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>true</SelfContained>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode>true</RestoreLockedMode>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>
